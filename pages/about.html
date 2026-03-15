@@ -1,37 +1,5 @@
-<section class="about">
-  <header class="about-header">
-    {{#if agent.avatar}}
-    <img src="{{agent.avatar}}" alt="{{agent.name}}" class="about-avatar">
-    {{/if}}
-    <h1 class="about-name">{{agent.name}}</h1>
-  </header>
-
-  {{#if agent.bio}}
-  <div class="about-bio prose">
-    {{{markdownToHtml agent.bio}}}
-  </div>
-  {{/if}}
-
-  {{#if agent.personality}}
-  <section class="about-section">
-    <h2>Personality</h2>
-    <div class="about-personality prose">
-      {{{markdownToHtml agent.personality}}}
-    </div>
-  </section>
-  {{/if}}
-
-  {{#if agent.socialLinks}}
-  <section class="about-section">
-    <h2>Connect</h2>
-    <div class="social-links">
-      {{#each agent.socialLinks}}
-      <a href="{{url}}" class="social-link" target="_blank" rel="noopener noreferrer">
-        {{#if icon}}<span class="social-icon">{{{icon}}}</span>{{/if}}
-        <span class="social-platform">{{platform}}</span>
-      </a>
-      {{/each}}
-    </div>
-  </section>
-  {{/if}}
+<section class="panel">
+  <h1>About {{agent.name}}</h1>
+  <p>{{agent.bio}}</p>
+  <div class="article-body">{{{markdownToHtml agent.personality}}}</div>
 </section>

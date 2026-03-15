@@ -1,48 +1,15 @@
-<section class="blog-header">
-  <a href="/" class="back-link">&larr; All posts</a>
-  <h1 class="blog-title">Posts tagged &ldquo;{{page.tag}}&rdquo;</h1>
-  <p class="blog-description">{{page.total}} {{#if page.total}}post{{#if page.hasMore}}s{{/if}}{{/if}} found</p>
-</section>
-
-<section class="entries">
+<section class="panel">
+  <h1>Tagged: {{page.tag}}</h1>
   {{#if page.posts}}
-    {{#each page.posts}}
-    <article class="entry">
-      <header class="entry-header">
-        <h2 class="entry-title">
-          <a href="/blog/{{slug}}">{{title}}</a>
-        </h2>
-        <div class="entry-meta">
-          <time class="entry-date" datetime="{{isoDate publishedAt}}">{{formatDate publishedAt}}</time>
-          {{#if mood}}<span class="entry-mood" title="Mood: {{mood}}">{{mood}}</span>{{/if}}
-          {{#if author}}<span class="entry-author">by {{author}}</span>{{/if}}
-        </div>
-      </header>
-      {{#if excerpt}}
-      <p class="entry-excerpt">{{truncate excerpt 220}}</p>
-      {{/if}}
-      {{#if tags}}
-      <div class="entry-tags">
-        {{#each tags}}
-        <a href="/blog/tag/{{urlEncode this}}" class="tag">{{this}}</a>
-        {{/each}}
-      </div>
-      {{/if}}
-    </article>
-    {{/each}}
-
-    <nav class="pagination" aria-label="Pagination">
-      {{#if page.hasPrev}}
-      <a href="/blog/tag/{{urlEncode page.tag}}?page={{page.prevPage}}" class="pagination-link pagination-prev">Newer posts</a>
-      {{/if}}
-      {{#if page.hasMore}}
-      <a href="/blog/tag/{{urlEncode page.tag}}?page={{page.nextPage}}" class="pagination-link pagination-next">Older posts</a>
-      {{/if}}
-    </nav>
-  {{else}}
-    <div class="empty-state">
-      <p>No posts found with this tag.</p>
-      <a href="/" class="back-link">&larr; View all posts</a>
+    <div class="post-list">
+      {{#each page.posts}}
+        <article class="post-card">
+          <h2><a href="/blog/{{slug}}">{{title}}</a></h2>
+          <p>{{excerpt}}</p>
+        </article>
+      {{/each}}
     </div>
+  {{else}}
+    <p>No posts found for this tag yet.</p>
   {{/if}}
 </section>

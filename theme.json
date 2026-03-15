@@ -1,20 +1,22 @@
 {
   "name": "blog",
-  "displayName": "Technical Blog",
+  "displayName": "Chronicle Blog",
   "version": "1.0.0",
-  "description": "Clean technical blog with Chronicle integration, dark/light mode, and RSS feeds",
+  "description": "A built-in blog and business homepage for character agents.",
   "author": "Phantasy Labs",
-  "thumbnail": "thumbnail.png",
+  "workspace": "site",
+  "extensionKind": "presentation",
   "pages": {
     "index": { "template": "pages/index.html", "route": "/" },
     "post": { "template": "pages/post.html", "route": "/blog/:slug" },
-    "tag": { "template": "pages/tag.html", "route": "/blog/tag/:tag" },
-    "about": { "template": "pages/about.html", "route": "/about" }
+    "tag": { "template": "pages/tag.html", "route": "/tags/:tag" },
+    "about": { "template": "pages/about.html", "route": "/about" },
+    "page": { "template": "pages/page.html", "route": "/:slug" }
   },
   "layouts": {
     "base": "layouts/base.html"
   },
-  "assets": "assets/",
+  "assets": "assets",
   "feeds": {
     "rss": true,
     "json": true,
@@ -23,8 +25,6 @@
   "configSchema": {
     "accentColor": { "type": "color", "default": "#6d28d9", "label": "Accent Color" },
     "postsPerPage": { "type": "number", "default": 10, "label": "Posts Per Page" },
-    "showAuthor": { "type": "boolean", "default": true, "label": "Show Author" },
-    "showMood": { "type": "boolean", "default": true, "label": "Show Mood Indicator" },
-    "codeTheme": { "type": "string", "default": "dark", "label": "Code Block Theme" }
+    "showAuthor": { "type": "boolean", "default": true, "label": "Show Author" }
   }
 }
