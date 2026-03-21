@@ -1,67 +1,123 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="{{site.language}}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{#if page.title}}{{page.title}} — {{site.title}}{{else}}{{site.title}}{{/if}}</title>
-  <meta name="description" content="{{site.description}}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{site.title}}</title>
+    <meta name="description" content="{{site.description}}">
+    <link rel="stylesheet" href="/theme-assets/style.css">
+    {{#if site.favicon}}<link rel="icon" href="{{site.favicon}}">{{/if}}
+    <style>
+      :root {
+        --theme-accent: {{theme.accentColor}};
+      }
+    </style>
+    {{{customHead}}}
+  </head>
+  <body class="theme-blog">
+    <div class="site-backdrop" aria-hidden="true"></div>
+    <div class="site-shell shellFrame">
+      <header class="site-header">
+        <div class="header-bar">
+          <div class="header-bar-label">Phantasy Content</div>
+          <div class="header-bar-meta">
+            <span class="meta-chip">Site</span>
+            <span class="meta-chip meta-chip-mono">{{agent.name}}</span>
+            <button type="button" class="theme-toggle" data-theme-toggle>Dark mode</button>
+          </div>
+        </div>
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="{{#if page.title}}{{page.title}}{{else}}{{site.title}}{{/if}}">
-  <meta property="og:description" content="{{site.description}}">
-  <meta property="og:url" content="{{site.url}}{{currentPath}}">
-  {{#if site.ogImage}}<meta property="og:image" content="{{site.ogImage}}">{{/if}}
+        <div class="site-chrome">
+          <div class="site-brand">
+            <p class="section-kicker">Public Front Door</p>
+            <a href="/" class="brand-link">{{site.title}}</a>
+            <p class="site-tagline">{{site.description}}</p>
+          </div>
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{#if page.title}}{{page.title}}{{else}}{{site.title}}{{/if}}">
-  <meta name="twitter:description" content="{{site.description}}">
-  {{#if site.ogImage}}<meta name="twitter:image" content="{{site.ogImage}}">{{/if}}
+          <nav class="site-nav">
+            {{#each nav}}
+              <a href="{{href}}" class="nav-link">{{label}}</a>
+            {{/each}}
+          </nav>
+        </div>
+      </header>
 
-  <!-- Feeds -->
-  <link rel="alternate" type="application/rss+xml" title="{{site.title}} RSS Feed" href="{{site.url}}/feed.xml">
-  <link rel="alternate" type="application/feed+json" title="{{site.title}} JSON Feed" href="{{site.url}}/feed.json">
+      <main class="site-main">
+        {{{body}}}
+      </main>
 
-  {{#if site.favicon}}<link rel="icon" href="{{site.favicon}}">{{/if}}
-
-  <!-- Theme Styles -->
-  <link rel="stylesheet" href="/theme-assets/style.css">
-
-  <style>
-    :root {
-      --accent: {{theme.accentColor}};
-      --accent-light: {{theme.accentColor}}1a;
-      --accent-hover: {{theme.accentColor}}dd;
-    }
-  </style>
-
-  {{#if customCss}}<style>{{{customCss}}}</style>{{/if}}
-  {{{customHead}}}
-</head>
-<body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="/" class="site-logo">{{site.title}}</a>
-      <nav class="site-nav" aria-label="Main navigation">
-        {{#each nav}}
-        <a href="{{href}}" class="nav-link{{#if active}} nav-link--active{{/if}}"{{#if external}} target="_blank" rel="noopener noreferrer"{{/if}}>{{label}}</a>
-        {{/each}}
-        <a href="/feed.xml" class="nav-link nav-link--rss" title="RSS Feed" aria-label="RSS Feed">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
-        </a>
-      </nav>
+      <footer class="site-footer">
+        <div class="footer-row">
+          <div>
+            <div class="footer-label">Powered by Phantasy</div>
+            <div class="footer-copy">Character, site, business, automations, operations.</div>
+          </div>
+          <div class="footer-meta">
+            <span>{{agent.name}}</span>
+            <span>{{site.language}}</span>
+          </div>
+        </div>
+      </footer>
     </div>
-  </header>
 
-  <main class="site-main">
-    {{{body}}}
-  </main>
+    <script>
+      (() => {
+        const storageKey = "phantasy.siteTheme";
+        const root = document.documentElement;
+        const toggle = document.querySelector("[data-theme-toggle]");
+        const media = window.matchMedia("(prefers-color-scheme: dark)");
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p>&copy; {{year}} {{agent.name}}. Powered by <a href="https://phantasy.dev" target="_blank" rel="noopener noreferrer">Phantasy</a>.</p>
-    </div>
-  </footer>
-</body>
+        const readStoredTheme = () => {
+          try {
+            return localStorage.getItem(storageKey);
+          } catch {
+            return null;
+          }
+        };
+
+        const resolveTheme = (theme) => {
+          if (theme === "light" || theme === "dark") {
+            return theme;
+          }
+          return media.matches ? "dark" : "light";
+        };
+
+        const applyTheme = (theme) => {
+          if (theme === "light" || theme === "dark") {
+            root.setAttribute("data-theme", theme);
+          } else {
+            root.removeAttribute("data-theme");
+          }
+
+          const resolvedTheme = resolveTheme(theme);
+          if (toggle) {
+            toggle.textContent = resolvedTheme === "dark" ? "Light mode" : "Dark mode";
+            toggle.setAttribute(
+              "aria-pressed",
+              resolvedTheme === "dark" ? "true" : "false",
+            );
+          }
+        };
+
+        applyTheme(readStoredTheme());
+
+        toggle?.addEventListener("click", () => {
+          const nextTheme = resolveTheme(readStoredTheme()) === "dark" ? "light" : "dark";
+          try {
+            localStorage.setItem(storageKey, nextTheme);
+          } catch {
+            /* ignore */
+          }
+          applyTheme(nextTheme);
+        });
+
+        media.addEventListener?.("change", () => {
+          if (!readStoredTheme()) {
+            applyTheme(null);
+          }
+        });
+      })();
+    </script>
+    {{#if customCss}}<style>{{{customCss}}}</style>{{/if}}
+  </body>
 </html>
