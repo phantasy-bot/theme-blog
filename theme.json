@@ -1,30 +1,32 @@
 {
   "name": "blog",
-  "displayName": "Technical Blog",
-  "version": "1.0.0",
-  "description": "Clean technical blog with Chronicle integration, dark/light mode, and RSS feeds",
+  "displayName": "Content Blog",
+  "version": "2.0.1",
+  "description": "A built-in blog and business homepage for character agents.",
   "author": "Phantasy Labs",
-  "thumbnail": "thumbnail.png",
+  "workspace": "site",
+  "extensionKind": "presentation",
   "pages": {
     "index": { "template": "pages/index.html", "route": "/" },
+    "archive": { "template": "pages/archive.html", "route": "/blog" },
     "post": { "template": "pages/post.html", "route": "/blog/:slug" },
-    "tag": { "template": "pages/tag.html", "route": "/blog/tag/:tag" },
-    "about": { "template": "pages/about.html", "route": "/about" }
+    "tag": { "template": "pages/tag.html", "route": "/tags/:tag" },
+    "tagArchive": { "template": "pages/tag.html", "route": "/blog/tag/:tag" },
+    "about": { "template": "pages/about.html", "route": "/about" },
+    "page": { "template": "pages/page.html", "route": "/:slug" }
   },
   "layouts": {
     "base": "layouts/base.html"
   },
-  "assets": "assets/",
+  "assets": "assets",
   "feeds": {
     "rss": true,
     "json": true,
     "sitemap": true
   },
   "configSchema": {
-    "accentColor": { "type": "color", "default": "#6d28d9", "label": "Accent Color" },
+    "accentColor": { "type": "color", "default": "#ee1401", "label": "Accent Color" },
     "postsPerPage": { "type": "number", "default": 10, "label": "Posts Per Page" },
-    "showAuthor": { "type": "boolean", "default": true, "label": "Show Author" },
-    "showMood": { "type": "boolean", "default": true, "label": "Show Mood Indicator" },
-    "codeTheme": { "type": "string", "default": "dark", "label": "Code Block Theme" }
+    "showAuthor": { "type": "boolean", "default": true, "label": "Show Author" }
   }
 }

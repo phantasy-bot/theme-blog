@@ -1,19 +1,40 @@
 {
   "name": "@phantasy/theme-blog",
-  "version": "1.0.0",
-  "description": "blog theme",
-  "main": "theme.json",
-  "type": "module",
-  "files": ["theme.json", "pages/", "layouts/", "partials/", "assets/"],
-  "keywords": ["phantasy", "theme", "blog"],
-  "author": "Phantasy Labs",
+  "version": "2.0.1",
+  "private": false,
+  "description": "Editorial companion-site theme with Chronicle posts, tags, pages, and a restrained reading layout.",
   "license": "MIT",
+  "files": [
+    "assets",
+    "layouts",
+    "pages",
+    "theme.json",
+    "README.md",
+    "STATUS.md",
+    "SYNC_MANIFEST.json",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "keywords": [
+    "phantasy",
+    "theme",
+    "blog",
+    "content",
+    "publishing",
+    "site"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/phantasy-bot/theme-blog"
   },
+  "homepage": "https://github.com/phantasy-bot/theme-blog",
+  "publishConfig": {
+    "access": "public"
+  },
   "phantasy": {
-    "type": "theme",
-    "category": "blog"
+    "kind": "theme",
+    "workspace": "site",
+    "extensionKind": "presentation",
+    "themeRoot": "."
   }
 }

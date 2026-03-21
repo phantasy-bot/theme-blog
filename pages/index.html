@@ -1,47 +1,86 @@
-<section class="blog-header">
-  <h1 class="blog-title">{{site.title}}</h1>
-  <p class="blog-description">{{site.description}}</p>
+<section class="hero hero-grid">
+  <div class="hero-copy panel panel-hero">
+    <p class="eyebrow">Public site</p>
+    <h1>{{site.title}}</h1>
+    <p class="lede">{{site.description}}</p>
+    <p class="supporting-copy">{{agent.bio}}</p>
+    <div class="hero-actions">
+      <a href="/blog" class="button-link button-link-primary">Open Content</a>
+      <a href="/about" class="button-link">About the companion</a>
+    </div>
+  </div>
+
+  <div class="hero-rail">
+    <div class="panel rail-card">
+      <p class="rail-label">Companion</p>
+      <h2>{{agent.name}}</h2>
+      <p>{{agent.personality}}</p>
+    </div>
+    <div class="panel rail-card">
+      <p class="rail-label">Shell</p>
+      <h2>Closer to the CMS</h2>
+      <div class="summary-list">
+        <div class="summary-item">
+          <span class="summary-label">Surface</span>
+          <strong class="summary-value">Clean editorial shell</strong>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Modes</span>
+          <strong class="summary-value">Light and dark</strong>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Publishing</span>
+          <strong class="summary-value">Content ready on first run</strong>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="entries">
-  {{#if page.posts}}
-    {{#each page.posts}}
-    <article class="entry">
-      <header class="entry-header">
-        <h2 class="entry-title">
-          <a href="/blog/{{slug}}">{{title}}</a>
-        </h2>
-        <div class="entry-meta">
-          <time class="entry-date" datetime="{{isoDate publishedAt}}">{{formatDate publishedAt}}</time>
-          {{#if mood}}<span class="entry-mood" title="Mood: {{mood}}">{{mood}}</span>{{/if}}
-          {{#if author}}<span class="entry-author">by {{author}}</span>{{/if}}
-        </div>
-      </header>
-      {{#if excerpt}}
-      <p class="entry-excerpt">{{truncate excerpt 220}}</p>
-      {{/if}}
-      {{#if tags}}
-      <div class="entry-tags">
-        {{#each tags}}
-        <a href="/blog/tag/{{urlEncode this}}" class="tag">{{this}}</a>
+<section class="content-grid">
+  <div class="panel panel-section">
+    <div class="section-heading">
+      <p class="section-kicker">Content</p>
+      <h2>Recent posts</h2>
+    </div>
+    {{#if page.posts}}
+      <div class="post-list">
+        {{#each page.posts}}
+          <article class="post-card">
+            <div class="post-card-top">
+              <p class="post-card-kicker">Entry</p>
+              <p class="meta-row">{{formatDate publishedAt}}</p>
+            </div>
+            <h3><a href="/blog/{{slug}}">{{title}}</a></h3>
+            <p class="post-excerpt">{{excerpt}}</p>
+            <div class="meta-row">
+              <a href="/blog/{{slug}}" class="inline-link">Read entry</a>
+            </div>
+          </article>
         {{/each}}
       </div>
-      {{/if}}
-    </article>
-    {{/each}}
+    {{else}}
+      <div class="empty-state">
+        <p class="empty-title">No content posts published yet.</p>
+        <p>Use the Site workspace to publish the first entry and give the companion a living public timeline.</p>
+      </div>
+    {{/if}}
+  </div>
 
-    <nav class="pagination" aria-label="Pagination">
-      {{#if page.hasPrev}}
-      <a href="/?page={{page.prevPage}}" class="pagination-link pagination-prev">Newer posts</a>
-      {{/if}}
-      {{#if page.hasMore}}
-      <a href="/?page={{page.nextPage}}" class="pagination-link pagination-next">Older posts</a>
-      {{/if}}
-    </nav>
-  {{else}}
-    <div class="empty-state">
-      <p>No published entries yet.</p>
-      <p class="empty-hint">Chronicle entries will appear here once published.</p>
+  <aside class="panel panel-section">
+    <div class="section-heading">
+      <p class="section-kicker">Profile</p>
+      <h2>About this companion</h2>
     </div>
-  {{/if}}
+    <p class="supporting-copy">{{agent.personality}}</p>
+    <div class="social-links">
+      {{#each agent.socialLinks}}
+        <a href="{{url}}" class="pill-link">{{platform}}</a>
+      {{/each}}
+    </div>
+    <div class="stack-links">
+      <a href="/about" class="inline-link">Read full profile</a>
+      <a href="/blog" class="inline-link">Browse Content</a>
+    </div>
+  </aside>
 </section>

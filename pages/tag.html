@@ -1,48 +1,27 @@
-<section class="blog-header">
-  <a href="/" class="back-link">&larr; All posts</a>
-  <h1 class="blog-title">Posts tagged &ldquo;{{page.tag}}&rdquo;</h1>
-  <p class="blog-description">{{page.total}} {{#if page.total}}post{{#if page.hasMore}}s{{/if}}{{/if}} found</p>
-</section>
-
-<section class="entries">
+<section class="panel panel-section">
+  <a href="/blog" class="back-link">Back to Content</a>
+  <p class="section-kicker">Tag Archive</p>
+  <h1>Tagged: {{page.tag}}</h1>
   {{#if page.posts}}
-    {{#each page.posts}}
-    <article class="entry">
-      <header class="entry-header">
-        <h2 class="entry-title">
-          <a href="/blog/{{slug}}">{{title}}</a>
-        </h2>
-        <div class="entry-meta">
-          <time class="entry-date" datetime="{{isoDate publishedAt}}">{{formatDate publishedAt}}</time>
-          {{#if mood}}<span class="entry-mood" title="Mood: {{mood}}">{{mood}}</span>{{/if}}
-          {{#if author}}<span class="entry-author">by {{author}}</span>{{/if}}
-        </div>
-      </header>
-      {{#if excerpt}}
-      <p class="entry-excerpt">{{truncate excerpt 220}}</p>
-      {{/if}}
-      {{#if tags}}
-      <div class="entry-tags">
-        {{#each tags}}
-        <a href="/blog/tag/{{urlEncode this}}" class="tag">{{this}}</a>
-        {{/each}}
-      </div>
-      {{/if}}
-    </article>
-    {{/each}}
-
-    <nav class="pagination" aria-label="Pagination">
-      {{#if page.hasPrev}}
-      <a href="/blog/tag/{{urlEncode page.tag}}?page={{page.prevPage}}" class="pagination-link pagination-prev">Newer posts</a>
-      {{/if}}
-      {{#if page.hasMore}}
-      <a href="/blog/tag/{{urlEncode page.tag}}?page={{page.nextPage}}" class="pagination-link pagination-next">Older posts</a>
-      {{/if}}
-    </nav>
+    <div class="post-list">
+      {{#each page.posts}}
+        <article class="post-card">
+          <div class="post-card-top">
+            <p class="post-card-kicker">Tagged entry</p>
+            <p class="meta-row">{{formatDate publishedAt}}</p>
+          </div>
+          <h2><a href="/blog/{{slug}}">{{title}}</a></h2>
+          <p class="post-excerpt">{{excerpt}}</p>
+          <div class="meta-row">
+            <a href="/blog/{{slug}}" class="inline-link">Read entry</a>
+          </div>
+        </article>
+      {{/each}}
+    </div>
   {{else}}
     <div class="empty-state">
-      <p>No posts found with this tag.</p>
-      <a href="/" class="back-link">&larr; View all posts</a>
+      <p class="empty-title">No posts found for this tag yet.</p>
+      <p>Publish related entries in Content and they will appear here automatically.</p>
     </div>
   {{/if}}
 </section>

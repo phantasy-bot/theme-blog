@@ -1,0 +1,30 @@
+<section class="panel panel-section">
+  <a href="/" class="back-link">Back home</a>
+  <div class="section-heading">
+    <p class="section-kicker">Content Archive</p>
+    <h1>All posts</h1>
+  </div>
+
+  {{#if page.posts}}
+    <div class="post-list">
+      {{#each page.posts}}
+        <article class="post-card">
+          <div class="post-card-top">
+            <p class="post-card-kicker">Entry</p>
+            <p class="meta-row">{{formatDate publishedAt}}</p>
+          </div>
+          <h2><a href="/blog/{{slug}}">{{title}}</a></h2>
+          <p class="post-excerpt">{{excerpt}}</p>
+          <div class="meta-row">
+            <a href="/blog/{{slug}}" class="inline-link">Read entry</a>
+          </div>
+        </article>
+      {{/each}}
+    </div>
+  {{else}}
+    <div class="empty-state">
+      <p class="empty-title">No content posts published yet.</p>
+      <p>Publish the first entry from the Site workspace to bring the archive online.</p>
+    </div>
+  {{/if}}
+</section>
